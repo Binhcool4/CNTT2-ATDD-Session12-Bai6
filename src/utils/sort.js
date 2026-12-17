@@ -14,4 +14,10 @@ function parseSort(value) {
   return null;
 }
 
-module.exports = { compareByDue, parseSort };
+// Tên theo thứ tự chữ cái; cùng tên thì số việc nhỏ trước.
+function compareByTitle(a, b) {
+  if (a.title === b.title) return a.id - b.id;
+  return a.title < b.title ? -1 : 1;
+}
+
+module.exports = { compareByDue, parseSort, compareByTitle };
